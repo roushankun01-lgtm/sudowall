@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WallpaperHub — Premium Wallpapers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0A0A0F;
+    --surface: #12121A;
+    --card: #1A1A2E;
+    --border: rgba(123,47,190,0.25);
+    --accent: #7B2FBE;
+    --accent2: #A855F7;
+    --accent-glow: rgba(123,47,190,0.4);
+    --text: #F0F0FF;
+    --text-muted: #8888AA;
+    --success: #10B981;
+    --danger: #EF4444;
+    --glass: rgba(26,26,46,0.7);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ======= SCROLLBAR ======= */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+  /* ======= NAVBAR ======= */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--accent2), #C084FC);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--text-muted); font-weight: 400; }
+
+  .nav-center {
+    display: flex; gap: 0.5rem;
+  }
+  .nav-tab {
+    padding: 0.4rem 1rem; border-radius: 20px; cursor: pointer;
+    font-size: 0.85rem; font-weight: 500; color: var(--text-muted);
+    transition: all 0.2s; border: none; background: transparent;
+  }
+  .nav-tab:hover, .nav-tab.active {
+    background: rgba(123,47,190,0.2); color: var(--accent2);
+  }
+
+  .nav-actions { display: flex; gap: 0.75rem; align-items: center; }
+
+  .btn-login {
+    padding: 0.45rem 1.2rem; border-radius: 20px;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--text-muted); cursor: pointer; font-size: 0.85rem;
+    font-family: 'Inter', sans-serif; transition: all 0.2s;
+  }
+  .btn-login:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  .btn-signup {
+    padding: 0.45rem 1.2rem; border-radius: 20px;
+    border: none; background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white; cursor: pointer; font-size: 0.85rem;
+    font-family: 'Inter', sans-serif; font-weight: 600; transition: all 0.2s;
+  }
+  .btn-signup:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  .nav-user {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.35rem 0.75rem; border-radius: 20px;
+    background: rgba(123,47,190,0.15); border: 1px solid var(--border);
+    cursor: pointer; font-size: 0.85rem; font-weight: 500;
+  }
+  .nav-user .avatar {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700;
+  }
+
+  /* ======= HERO ======= */
+  .hero {
+    margin-top: 64px;
+    padding: 5rem 2rem 3rem;
+    text-align: center;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(123,47,190,0.25) 0%, transparent 70%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at 30% 40%, rgba(123,47,190,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 60%, rgba(168,85,247,0.06) 0%, transparent 50%);
+    animation: drift 8s ease-in-out infinite alternate;
+  }
+  @keyframes drift { from { transform: translate(0,0); } to { transform: translate(2%, 1%); } }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.35rem 1rem; border-radius: 20px;
+    background: rgba(123,47,190,0.15); border: 1px solid var(--border);
+    font-size: 0.75rem; color: var(--accent2); margin-bottom: 1.5rem;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900; line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, var(--accent2) 60%, #C084FC 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+  }
+  .hero p {
+    color: var(--text-muted); font-size: 1.1rem; max-width: 500px; margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+  .hero-search {
+    display: flex; gap: 0; max-width: 480px; margin: 0 auto;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 50px; overflow: hidden; position: relative; z-index: 1;
+  }
+  .hero-search input {
+    flex: 1; padding: 0.85rem 1.25rem; background: transparent;
+    border: none; outline: none; color: var(--text); font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+  }
+  .hero-search input::placeholder { color: var(--text-muted); }
+  .hero-search button {
+    padding: 0.75rem 1.5rem; background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none; color: white; cursor: pointer; font-size: 0.9rem;
+    border-radius: 0 50px 50px 0; transition: opacity 0.2s;
+  }
+  .hero-search button:hover { opacity: 0.85; }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; justify-content: center; margin-top: 2.5rem;
+    position: relative; z-index: 1;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-size: 1.6rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent2), #C084FC);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+  /* ======= FILTER BAR ======= */
+  .filter-bar {
+    padding: 1rem 2rem; display: flex; gap: 0.5rem; flex-wrap: wrap;
+    align-items: center; border-bottom: 1px solid var(--border);
+    background: rgba(10,10,15,0.6); backdrop-filter: blur(10px);
+    position: sticky; top: 64px; z-index: 900;
+  }
+  .filter-chip {
+    padding: 0.35rem 1rem; border-radius: 20px; cursor: pointer;
+    font-size: 0.8rem; font-weight: 500; border: 1px solid var(--border);
+    background: transparent; color: var(--text-muted);
+    transition: all 0.2s; font-family: 'Inter', sans-serif;
+  }
+  .filter-chip:hover { border-color: var(--accent2); color: var(--accent2); }
+  .filter-chip.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-color: transparent; color: white;
+  }
+  .filter-right { margin-left: auto; display: flex; gap: 0.5rem; }
+  .sort-select {
+    padding: 0.35rem 0.75rem; border-radius: 20px;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text-muted); font-size: 0.8rem;
+    font-family: 'Inter', sans-serif; cursor: pointer; outline: none;
+  }
+
+  /* ======= MAIN GRID ======= */
+  .main-content { padding: 2rem; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  .wallpaper-grid {
+    columns: 4; column-gap: 1rem;
+  }
+  @media (max-width: 1200px) { .wallpaper-grid { columns: 3; } }
+  @media (max-width: 800px) { .wallpaper-grid { columns: 2; } }
+  @media (max-width: 500px) { .wallpaper-grid { columns: 1; } }
+
+  .wallpaper-card {
+    break-inside: avoid; margin-bottom: 1rem;
+    border-radius: 16px; overflow: hidden;
+    background: var(--card); border: 1px solid var(--border);
+    cursor: pointer; position: relative; group: true;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .wallpaper-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(123,47,190,0.3);
+  }
+  .wallpaper-card img {
+    width: 100%; display: block; transition: transform 0.4s;
+  }
+  .wallpaper-card:hover img { transform: scale(1.03); }
+
+  .card-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 1.25rem 1rem 0.9rem;
+    background: linear-gradient(transparent, rgba(10,10,15,0.95));
+    transform: translateY(0); transition: all 0.3s;
+    display: flex; flex-direction: column; gap: 0.6rem;
+  }
+  .card-title {
+    font-size: 0.85rem; font-weight: 600; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .card-meta {
+    display: flex; gap: 0.4rem; flex-wrap: wrap;
+  }
+  .card-tag {
+    padding: 0.2rem 0.5rem; border-radius: 10px;
+    background: rgba(123,47,190,0.3); color: var(--accent2);
+    font-size: 0.65rem; font-weight: 600; text-transform: uppercase;
+  }
+  .card-resolution {
+    font-size: 0.65rem; color: var(--text-muted);
+    background: rgba(255,255,255,0.08); padding: 0.2rem 0.5rem; border-radius: 10px;
+  }
+
+  .card-actions {
+    display: flex; gap: 0.5rem; align-items: center;
+  }
+  .card-btn {
+    flex: 1; padding: 0.5rem; border-radius: 8px;
+    border: none; cursor: pointer; font-size: 0.75rem; font-weight: 600;
+    font-family: 'Inter', sans-serif; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 0.35rem;
+  }
+  .btn-download-card {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+  }
+  .btn-download-card:hover { opacity: 0.85; }
+
+  .btn-icon {
+    width: 34px; height: 34px; border-radius: 8px; border: none;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; transition: all 0.2s; font-family: 'Inter', sans-serif;
+  }
+  .btn-like { background: rgba(239,68,68,0.15); color: #EF4444; }
+  .btn-like:hover, .btn-like.liked { background: #EF4444; color: white; }
+  .btn-share { background: rgba(16,185,129,0.15); color: var(--success); }
+  .btn-share:hover { background: var(--success); color: white; }
+
+  .like-count { font-size: 0.7rem; color: var(--text-muted); }
+
+  /* ======= MODAL ======= */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem; width: 100%; max-width: 420px;
+    position: relative; animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn { from { opacity:0; transform: scale(0.92) translateY(20px); } to { opacity:1; transform: scale(1) translateY(0); } }
+
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: rgba(255,255,255,0.08); border: none; color: var(--text-muted);
+    width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-size: 1rem;
+  }
+  .modal-close:hover { background: rgba(239,68,68,0.2); color: #EF4444; }
+
+  .modal h2 {
+    font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.3rem;
+  }
+  .modal .subtitle { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.75rem; }
+
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.4rem; font-weight: 500; }
+  .form-input {
+    width: 100%; padding: 0.75rem 1rem; border-radius: 10px;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text); font-size: 0.9rem; font-family: 'Inter', sans-serif;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--accent2); }
+
+  .btn-full {
+    width: 100%; padding: 0.85rem; border-radius: 10px; border: none;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white; font-size: 1rem; font-weight: 600;
+    font-family: 'Inter', sans-serif; cursor: pointer; margin-top: 0.5rem;
+    transition: opacity 0.2s;
+  }
+  .btn-full:hover { opacity: 0.85; }
+
+  .modal-switch { text-align: center; margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); }
+  .modal-switch a { color: var(--accent2); cursor: pointer; text-decoration: none; }
+  .modal-switch a:hover { text-decoration: underline; }
+
+  .divider { display: flex; align-items: center; gap: 0.75rem; margin: 1rem 0; }
+  .divider::before, .divider::after { content:''; flex:1; height:1px; background: var(--border); }
+  .divider span { color: var(--text-muted); font-size: 0.75rem; }
+
+  /* ======= ADMIN PANEL ======= */
+  .admin-panel {
+    display: none; max-width: 1100px; margin: 0 auto; padding: 2rem;
+  }
+  .admin-panel.active { display: block; }
+
+  .admin-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+  .admin-title {
+    font-family: 'Playfair Display', serif; font-size: 1.8rem;
+  }
+  .admin-badge {
+    padding: 0.3rem 0.8rem; border-radius: 20px;
+    background: rgba(123,47,190,0.2); border: 1px solid var(--border);
+    color: var(--accent2); font-size: 0.75rem; font-weight: 600;
+  }
+
+  .admin-stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem; margin-bottom: 2rem;
+  }
+  .admin-stat-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.25rem; display: flex; align-items: center; gap: 1rem;
+  }
+  .stat-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+  }
+  .stat-icon.purple { background: rgba(123,47,190,0.2); color: var(--accent2); }
+  .stat-icon.green { background: rgba(16,185,129,0.2); color: var(--success); }
+  .stat-icon.blue { background: rgba(59,130,246,0.2); color: #60A5FA; }
+  .stat-icon.orange { background: rgba(249,115,22,0.2); color: #FB923C; }
+  .stat-info h3 { font-size: 1.6rem; font-weight: 700; }
+  .stat-info p { color: var(--text-muted); font-size: 0.8rem; }
+
+  .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 800px) { .admin-grid { grid-template-columns: 1fr; } }
+
+  .admin-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 1.5rem;
+  }
+  .admin-card h3 { font-size: 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .admin-card h3 i { color: var(--accent2); }
+
+  /* Upload Zone */
+  .upload-zone {
+    border: 2px dashed var(--border); border-radius: 12px;
+    padding: 2rem; text-align: center; cursor: pointer; transition: all 0.3s;
+    margin-bottom: 1rem;
+  }
+  .upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--accent2); background: rgba(123,47,190,0.08);
+  }
+  .upload-zone i { font-size: 2.5rem; color: var(--accent2); margin-bottom: 0.75rem; display: block; }
+  .upload-zone p { color: var(--text-muted); font-size: 0.85rem; }
+  .upload-zone strong { color: var(--text); }
+  #upload-input { display: none; }
+
+  .upload-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+  .upload-select {
+    width: 100%; padding: 0.6rem 0.75rem; border-radius: 10px;
+    background: var(--bg); border: 1px solid var(--border);
+    color: var(--text); font-size: 0.85rem; font-family: 'Inter', sans-serif; outline: none;
+  }
+
+  .upload-preview {
+    display: none; margin-bottom: 1rem; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border); position: relative;
+  }
+  .upload-preview img { width: 100%; max-height: 200px; object-fit: cover; display: block; }
+  .upload-preview .remove-preview {
+    position: absolute; top: 0.5rem; right: 0.5rem; background: rgba(239,68,68,0.9);
+    border: none; color: white; border-radius: 50%; width: 28px; height: 28px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Visitors Table */
+  .visitors-table { width: 100%; border-collapse: collapse; }
+  .visitors-table th {
+    text-align: left; padding: 0.6rem 0.75rem; font-size: 0.75rem;
+    color: var(--text-muted); border-bottom: 1px solid var(--border); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .visitors-table td {
+    padding: 0.7rem 0.75rem; font-size: 0.82rem; border-bottom: 1px solid rgba(123,47,190,0.1);
+  }
+  .visitors-table tr:last-child td { border-bottom: none; }
+  .device-badge {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.7rem;
+  }
+  .device-mobile { background: rgba(59,130,246,0.15); color: #60A5FA; }
+  .device-desktop { background: rgba(16,185,129,0.15); color: var(--success); }
+  .device-tablet { background: rgba(249,115,22,0.15); color: #FB923C; }
+
+  /* Manage Wallpapers */
+  .manage-list { display: flex; flex-direction: column; gap: 0.6rem; max-height: 300px; overflow-y: auto; }
+  .manage-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.6rem 0.75rem; border-radius: 10px; background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .manage-thumb { width: 48px; height: 36px; border-radius: 6px; object-fit: cover; }
+  .manage-info { flex: 1; min-width: 0; }
+  .manage-name { font-size: 0.82rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .manage-stats { font-size: 0.72rem; color: var(--text-muted); }
+  .btn-delete {
+    width: 30px; height: 30px; border-radius: 8px; border: none;
+    background: rgba(239,68,68,0.15); color: #EF4444;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+  .btn-delete:hover { background: #EF4444; color: white; }
+
+  /* ======= TOAST ======= */
+  .toast-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem; }
+  .toast {
+    padding: 0.75rem 1.25rem; border-radius: 10px; font-size: 0.85rem;
+    display: flex; align-items: center; gap: 0.6rem; min-width: 250px;
+    animation: toastIn 0.3s ease;
+  }
+  @keyframes toastIn { from { opacity:0; transform: translateX(100%); } to { opacity:1; transform: translateX(0); } }
+  .toast-success { background: rgba(16,185,129,0.2); border: 1px solid rgba(16,185,129,0.4); color: #6EE7B7; }
+  .toast-error { background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.4); color: #FCA5A5; }
+  .toast-info { background: rgba(123,47,190,0.2); border: 1px solid var(--border); color: var(--accent2); }
+
+  /* ======= PREVIEW MODAL ======= */
+  .preview-modal {
+    display: none; position: fixed; inset: 0; z-index: 3000;
+    background: rgba(0,0,0,0.95); align-items: center; justify-content: center;
+    flex-direction: column; gap: 1rem;
+  }
+  .preview-modal.active { display: flex; }
+  .preview-modal img { max-width: 90vw; max-height: 75vh; border-radius: 12px; object-fit: contain; }
+  .preview-actions {
+    display: flex; gap: 0.75rem;
+  }
+  .preview-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: rgba(255,255,255,0.1); border: none; color: white;
+    width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+ /* ======= EMPTY STATE ======= */
+  .empty-state { text-align: center; padding: 4rem 2rem; }
+  .empty-state i { font-size: 3rem; color: var(--text-muted); opacity: 0.4; margin-bottom: 1rem; display: block; }
+  .empty-state p { color: var(--text-muted); }
+
+  /* ======= FOOTER ======= */
+  footer {
+    margin-top: 4rem; padding: 2rem; text-align: center;
+    border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.82rem;
+  }
+  footer span { color: var(--accent2); }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">Wallpaper<span>Hub</span></div>
+  <div class="nav-center">
+    <button class="nav-tab active" onclick="showPage('home',this)">Explore</button>
+    <button class="nav-tab" onclick="showPage('trending',this)">Trending</button>
+    <button class="nav-tab" onclick="showPage('new',this)">New</button>
+  </div>
+  <div class="nav-actions" id="navActions">
+    <button class="btn-login" onclick="openModal('login')">Login</button>
+    <button class="btn-signup" onclick="openModal('signup')">Sign Up</button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="homePage">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge"><i class="fas fa-bolt"></i> 4K &amp; HD Quality</div>
+    <h1>Discover Beautiful<br/>Wallpapers</h1>
+    <p>Thousands of premium wallpapers curated for every screen. Free to download, forever.</p>
+    <div class="hero-search">
+      <input type="text" placeholder="Search wallpapers…" id="searchInput" oninput="filterWallpapers()"/>
+      <button onclick="filterWallpapers()"><i class="fas fa-search"></i></button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" id="totalCount">0</div><div class="stat-label">Wallpapers</div></div>
+      <div class="stat"><div class="stat-num" id="totalDownloads">0</div><div class="stat-label">Downloads</div></div>
+      <div class="stat"><div class="stat-num" id="totalVisitors">0</div><div class="stat-label">Visitors</div></div>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <button class="filter-chip active" onclick="setCategory('All',this)">All</button>
+    <button class="filter-chip" onclick="setCategory('Nature',this)">🌿 Nature</button>
+    <button class="filter-chip" onclick="setCategory('Abstract',this)">🎨 Abstract</button>
+    <button class="filter-chip" onclick="setCategory('Space',this)">🚀 Space</button>
+    <button class="filter-chip" onclick="setCategory('City',this)">🏙️ City</button>
+    <button class="filter-chip" onclick="setCategory('Anime',this)">⛩️ Anime</button>
+    <button class="filter-chip" onclick="setCategory('Dark',this)">🌑 Dark</button>
+    <button class="filter-chip" onclick="setCategory('Minimal',this)">◻️ Minimal</button>
+    <div class="filter-right">
+      <select class="sort-select" onchange="sortWallpapers(this.value)">
+        <option value="newest">Newest</option>
+        <option value="popular">Most Liked</option>
+        <option value="downloads">Most Downloaded</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- WALLPAPER GRID -->
+  <div class="main-content">
+    <div class="section-title">Featured Wallpapers</div>
+    <div class="wallpaper-grid" id="wallpaperGrid"></div>
+    <div class="empty-state hidden" id="emptyState">
+      <i class="fas fa-image"></i>
+      <p>No wallpapers found. Try a different search or category.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPage" class="admin-panel">
+  <div class="admin-header">
+    <div>
+      <div class="admin-title">Admin Dashboard</div>
+      <div style="color:var(--text-muted);font-size:0.85rem;margin-top:0.25rem">Manage wallpapers, monitor visitors</div>
+    </div>
+    <div class="admin-badge"><i class="fas fa-shield-alt"></i> Admin</div>
+  </div>
+
+  <div class="admin-stats-grid">
+    <div class="admin-stat-card">
+      <div class="stat-icon purple"><i class="fas fa-images"></i></div>
+      <div class="stat-info"><h3 id="a-total">0</h3><p>Total Wallpapers</p></div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="stat-icon green"><i class="fas fa-download"></i></div>
+      <div class="stat-info"><h3 id="a-downloads">0</h3><p>Total Downloads</p></div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+      <div class="stat-info"><h3 id="a-visitors">0</h3><p>Site Visitors</p></div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="stat-icon orange"><i class="fas fa-heart"></i></div>
+      <div class="stat-info"><h3 id="a-likes">0</h3><p>Total Likes</p></div>
+    </div>
+  </div>
+
+  <div class="admin-grid">
+    <!-- UPLOAD -->
+    <div class="admin-card">
+      <h3><i class="fas fa-cloud-upload-alt"></i> Upload Wallpaper</h3>
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('upload-input').click()" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropFile(event)">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p><strong>Click or drag</strong> to upload wallpaper<br/>PNG, JPG, WEBP supported</p>
+      </div>
+      <input type="file" id="upload-input" accept="image/*" onchange="previewUpload(event)"/>
+      <div class="upload-preview" id="uploadPreview">
+        <img id="previewImg" src="" alt="Preview"/>
+        <button class="remove-preview" onclick="clearPreview()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="upload-fields">
+        <input type="text" class="form-input" id="wpTitle" placeholder="Wallpaper title" style="grid-column:span 2"/>
+        <select class="upload-select" id="wpCategory">
+          <option value="Nature">🌿 Nature</option>
+          <option value="Abstract">🎨 Abstract</option>
+          <option value="Space">🚀 Space</option>
+          <option value="City">🏙️ City</option>
+          <option value="Anime">⛩️ Anime</option>
+          <option value="Dark">🌑 Dark</option>
+          <option value="Minimal">◻️ Minimal</option>
+        </select>
+        <select class="upload-select" id="wpResolution">
+          <option value="4K 3840×2160">4K 3840×2160</option>
+          <option value="FHD 1920×1080">FHD 1920×1080</option>
+          <option value="2K 2560×1440">2K 2560×1440</option>
+          <option value="Mobile 1080×1920">Mobile 1080×1920</option>
+        </select>
+      </div>
+      <button class="btn-full" onclick="uploadWallpaper()"><i class="fas fa-upload"></i> Upload Wallpaper</button>
+    </div>
+
+    <!-- VISITORS -->
+    <div class="admin-card">
+      <h3><i class="fas fa-chart-line"></i> Visitor Analytics</h3>
+      <div style="overflow-x:auto;">
+        <table class="visitors-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Device</th>
+              <th>Browser</th>
+              <th>OS</th>
+            </tr>
+          </thead>
+          <tbody id="visitorsTableBody">
+            <tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:2rem">No visitors yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MANAGE WALLPAPERS -->
+    <div class="admin-card" style="grid-column: span 2">
+      <h3><i class="fas fa-layer-group"></i> Manage Wallpapers</h3>
+      <div class="manage-list" id="manageList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login')"><i class="fas fa-times"></i></button>
+    <h2>Welcome back</h2>
+    <p class="subtitle">Sign in to like, save, and access more.</p>
+    <div class="form-group">
+      <label>Email or Username</label>
+      <input type="text" class="form-input" id="loginUser" placeholder="you@example.com"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" class="form-input" id="loginPass" placeholder="••••••••"/>
+    </div>
+    <button class="btn-full" onclick="doLogin()">Sign In</button>
+    <div class="divider"><span>or</span></div>
+    <div class="modal-switch">Don't have an account? <a onclick="switchModal('login','signup')">Sign up free</a></div>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-overlay" id="signupModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('signup')"><i class="fas fa-times"></i></button>
+    <h2>Join WallpaperHub</h2>
+    <p class="subtitle">Create your account — it's free forever.</p>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" class="form-input" id="signupName" placeholder="cooluser123"/>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" class="form-input" id="signupEmail" placeholder="you@example.com"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" class="form-input" id="signupPass" placeholder="Min 6 characters"/>
+    </div>
+    <button class="btn-full" onclick="doSignup()">Create Account</button>
+    <div class="divider"><span>or</span></div>
+    <div class="modal-switch">Already have an account? <a onclick="switchModal('signup','login')">Sign in</a></div>
+  </div>
+</div>
+
+<!-- IMAGE PREVIEW MODAL -->
+<div class="preview-modal" id="previewModal">
+  <button class="preview-close" onclick="closePreview()"><i class="fas fa-times"></i></button>
+  <img id="previewFullImg" src="" alt=""/>
+  <div class="preview-actions" id="previewActions"></div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<footer>
+  Made with <span>♥</span> · WallpaperHub © 2025 · All wallpapers are for personal use only
+</footer>
+
+<script>
+// ============================================================
+// DATA STORE (localStorage)
+// ============================================================
+const ADMIN_USER = { username: 'admin', password: 'admin123' };
+
+function load(key, def) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? def; } catch { return def; }
+}
+function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+let wallpapers = load('wh_wallpapers', []);
+let users = load('wh_users', []);
+let visitors = load('wh_visitors', []);
+let currentUser = load('wh_current', null);
+
+// Track current visitor
+function trackVisitor() {
+  const ua = navigator.userAgent;
+  let device = 'Desktop', deviceIcon = 'desktop';
+  if (/Mobi|Android|iPhone/i.test(ua)) { device = 'Mobile'; deviceIcon = 'mobile-alt'; }
+  else if (/iPad|Tablet/i.test(ua)) { device = 'Tablet'; deviceIcon = 'tablet-alt'; }
+
+  let browser = 'Unknown';
+  if (ua.includes('Chrome') && !ua.includes('Edg')) browser = 'Chrome';
+  else if (ua.includes('Firefox')) browser = 'Firefox';
+  else if (ua.includes('Safari') && !ua.includes('Chrome')) browser = 'Safari';
+  else if (ua.includes('Edg')) browser = 'Edge';
+
+  let os = 'Unknown';
+  if (ua.includes('Windows')) os = 'Windows';
+  else if (ua.includes('Android')) os = 'Android';
+  else if (/Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua)) os = 'macOS';
+  else if (/iPhone|iPad/.test(ua)) os = 'iOS';
+  else if (ua.includes('Linux')) os = 'Linux';
+
+  const v = { device, deviceIcon, browser, os, time: new Date().toLocaleString(), id: Date.now() };
+  visitors.unshift(v);
+  if (visitors.length > 100) visitors.pop();
+  save('wh_visitors', visitors);
+}
+
+trackVisitor();
+
+// ============================================================
+// SEED DEMO WALLPAPERS (Picsum)
+// ============================================================
+const DEMO_SEEDS = [
+  { id: 1001, title: 'Golden Forest', category: 'Nature', resolution: '4K 3840×2160', src: 'https://picsum.photos/seed/forest/800/600', likes: 142, downloads: 89, liked: false },
+  { id: 1002, title: 'Purple Cosmos', category: 'Space', resolution: '4K 3840×2160', src: 'https://picsum.photos/seed/cosmos/800/500', likes: 231, downloads: 177, liked: false },
+  { id: 1003, title: 'Neon Abstract', category: 'Abstract', resolution: 'FHD 1920×1080', src: 'https://picsum.photos/seed/abstract/800/700', likes: 98, downloads: 54, liked: false },
+  { id: 1004, title: 'City Nights', category: 'City', resolution: '2K 2560×1440', src: 'https://picsum.photos/seed/city/800/550', likes: 187, downloads: 203, liked: false },
+  { id: 1005, title: 'Ocean Minimal', category: 'Minimal', resolution: 'FHD 1920×1080', src: 'https://picsum.photos/seed/ocean/800/600', likes: 76, downloads: 44, liked: false },
+  { id: 1006, title: 'Dark Matter', category: 'Dark', resolution: '4K 3840×2160', src: 'https://picsum.photos/seed/dark/800/650', likes: 310, downloads: 265, liked: false },
+  { id: 1007, title: 'Cherry Blossom', category: 'Anime', resolution: 'Mobile 1080×1920', src: 'https://picsum.photos/seed/cherry/700/900', likes: 412, downloads: 388, liked: false },
+  { id: 1008, title: 'Mountain Mist', category: 'Nature', resolution: '4K 3840×2160', src: 'https://picsum.photos/seed/mountain/800/600', likes: 156, downloads: 121, liked: false },
+  { id: 1009, title: 'Geometric Prism', category: 'Abstract', resolution: '2K 2560×1440', src: 'https://picsum.photos/seed/prism/800/800', likes: 89, downloads: 67, liked: false },
+  { id: 1010, title: 'Starfield', category: 'Space', resolution: '4K 3840×2160', src: 'https://picsum.photos/seed/stars/800/550', likes: 278, downloads: 234, liked: false },
+  { id: 1011, title: 'Tokyo Streets', category: 'City', resolution: 'FHD 1920×1080', src: 'https://picsum.photos/seed/tokyo/800/600', likes: 193, downloads: 148, liked: false },
+  { id: 1012, title: 'Minimalist White', category: 'Minimal', resolution: 'FHD 1920×1080', src: 'https://picsum.photos/seed/white/800/500', likes: 45, downloads: 32, liked: false },
+];
+
+if (wallpapers.length === 0) {
+  wallpapers = DEMO_SEEDS;
+  save('wh_wallpapers', wallpapers);
+}
+
+// ============================================================
+// STATE
+// ============================================================
+let currentCategory = 'All';
+let currentSort = 'newest';
+let currentSearch = '';
+let uploadedImageData = null;
+
+// ============================================================
+// RENDER
+// ============================================================
+function getFiltered() {
+  let list = [...wallpapers];
+  if (currentCategory !== 'All') list = list.filter(w => w.category === currentCategory);
+  if (currentSearch) list = list.filter(w => w.title.toLowerCase().includes(currentSearch.toLowerCase()) || w.category.toLowerCase().includes(currentSearch.toLowerCase()));
+  if (currentSort === 'popular') list.sort((a,b) => b.likes - a.likes);
+  else if (currentSort === 'downloads') list.sort((a,b) => b.downloads - a.downloads);
+  else list.sort((a,b) => b.id - a.id);
+  return list;
+}
+
+function renderGrid() {
+  const grid = document.getElementById('wallpaperGrid');
+  const empty = document.getElementById('emptyState');
+  const list = getFiltered();
+
+  if (list.length === 0) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+
+  grid.innerHTML = list.map(w => `
+    <div class="wallpaper-card" id="card-${w.id}">
+      <img src="${w.src}" alt="${w.title}" loading="lazy" onclick="openPreview(${w.id})"/>
+      <div class="card-overlay">
+        <div class="card-title">${w.title}</div>
+        <div class="card-meta">
+          <span class="card-tag">${w.category}</span>
+          <span class="card-resolution">${w.resolution}</span>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn btn-download-card" onclick="downloadWallpaper(${w.id},event)">
+            <i class="fas fa-download"></i> Download
+          </button>
+          <button class="btn-icon btn-like ${w.liked?'liked':''}" id="like-${w.id}" onclick="toggleLike(${w.id},event)" title="Like">
+            <i class="fas fa-heart"></i>
+          </button>
+          <button class="btn-icon btn-share" onclick="shareWallpaper(${w.id},event)" title="Share">
+            <i class="fas fa-share-alt"></i>
+          </button>
+        </div>
+        <div class="like-count"><i class="fas fa-heart" style="color:#EF4444;font-size:0.65rem"></i> ${w.likes} · <i class="fas fa-download" style="font-size:0.65rem"></i> ${w.downloads}</div>
+      </div>
+    </div>
+  `).join('');
+
+  updateStats();
+}
+
+function updateStats() {
+  const total = wallpapers.length;
+  const downloads = wallpapers.reduce((s,w) => s+w.downloads, 0);
+  const vis = visitors.length;
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('totalDownloads').textContent = downloads;
+  document.getElementById('totalVisitors').textContent = vis;
+
+  // Admin
+  document.getElementById('a-total').textContent = total;
+  document.getElementById('a-downloads').textContent = downloads;
+  document.getElementById('a-visitors').textContent = vis;
+  document.getElementById('a-likes').textContent = wallpapers.reduce((s,w)=>s+w.likes,0);
+}
+
+function renderManageList() {
+  const list = document.getElementById('manageList');
+  if (wallpapers.length === 0) { list.innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:1rem">No wallpapers uploaded yet</p>'; return; }
+  list.innerHTML = wallpapers.slice().reverse().map(w => `
+    <div class="manage-item">
+      <img class="manage-thumb" src="${w.src}" alt="${w.title}"/>
+      <div class="manage-info">
+        <div class="manage-name">${w.title}</div>
+        <div class="manage-stats">${w.category} · ${w.resolution} · ❤️ ${w.likes} · ⬇️ ${w.downloads}</div>
+      </div>
+      <button class="btn-delete" onclick="deleteWallpaper(${w.id})"><i class="fas fa-trash"></i></button>
+    </div>
+  `).join('');
+}
+
+function renderVisitors() {
+  const tbody = document.getElementById('visitorsTableBody');
+  if (visitors.length === 0) { tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:2rem">No visitors yet</td></tr>'; return; }
+  tbody.innerHTML = visitors.slice(0,20).map(v => `
+    <tr>
+      <td style="color:var(--text-muted);white-space:nowrap">${v.time}</td>
+      <td><span class="device-badge device-${v.device.toLowerCase()}"><i class="fas fa-${v.deviceIcon}"></i> ${v.device}</span></td>
+      <td>${v.browser}</td>
+      <td>${v.os}</td>
+    </tr>
+  `).join('');
+}
+
+function setCategory(cat, btn) {
+  currentCategory = cat;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid();
+}
+
+function sortWallpapers(val) { currentSort = val; renderGrid(); }
+function filterWallpapers() { currentSearch = document.getElementById('searchInput').value; renderGrid(); }
+
+function toggleLike(id, e) {
+  e.stopPropagation();
+  const w = wallpapers.find(x => x.id === id);
+  if (!w) return;
+  w.liked = !w.liked;
+  w.likes += w.liked ? 1 : -1;
+  save('wh_wallpapers', wallpapers);
+  renderGrid();
+  toast(w.liked ? '❤️ Added to likes!' : 'Removed from likes', 'info');
+}
+
+function downloadWallpaper(id, e) {
+  if (e) e.stopPropagation();
+  const w = wallpapers.find(x => x.id === id);
+  if (!w) return;
+  w.downloads++;
+  save('wh_wallpapers', wallpapers);
+
+  // Try real download
+  fetch(w.src)
+    .then(r => r.blob())
+    .then(blob => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = w.title.replace(/\s+/g,'_') + '.jpg';
+      a.click();
+    })
+    .catch(() => window.open(w.src, '_blank'));
+
+  toast(`⬇️ Downloading "${w.title}"…`, 'success');
+  renderGrid();
+  if (document.getElementById('adminPage').classList.contains('active')) { renderManageList(); updateStats(); }
+}
+
+function shareWallpaper(id, e) {
+  if (e) e.stopPropagation();
+  const w = wallpapers.find(x => x.id === id);
+  if (!w) return;
+  const text = `Check out "${w.title}" on WallpaperHub! ${w.src}`;
+  if (navigator.share) {
+    navigator.share({ title: w.title, text, url: w.src }).catch(()=>{});
+  } else {
+    navigator.clipboard.writeText(text).then(() => toast('🔗 Link copied to clipboard!', 'info'));
+  }
+}
+
+function deleteWallpaper(id) {
+  if (!confirm('Delete this wallpaper permanently?')) return;
+  wallpapers = wallpapers.filter(w => w.id !== id);
+  save('wh_wallpapers', wallpapers);
+  renderGrid(); renderManageList(); updateStats();
+  toast('🗑️ Wallpaper deleted', 'error');
+}
+
+// ============================================================
+// UPLOAD
+// ============================================================
+function previewUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    uploadedImageData = ev.target.result;
+    document.getElementById('previewImg').src = uploadedImageData;
+    document.getElementById('uploadPreview').style.display = 'block';
+    document.getElementById('uploadZone').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearPreview() {
+  uploadedImageData = null;
+  document.getElementById('uploadPreview').style.display = 'none';
+  document.getElementById('uploadZone').style.display = 'block';
+  document.getElementById('upload-input').value = '';
+}
+
+function dragOver(e) { e.preventDefault(); document.getElementById('uploadZone').classList.add('dragover'); }
+function dragLeave(e) { document.getElementById('uploadZone').classList.remove('dragover'); }
+function dropFile(e) {
+  e.preventDefault(); dragLeave(e);
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) {
+    const dt = new DataTransfer(); dt.items.add(file);
+    document.getElementById('upload-input').files = dt.files;
+    previewUpload({ target: { files: [file] } });
+  }
+}
+
+function uploadWallpaper() {
+  const title = document.getElementById('wpTitle').value.trim();
+  const category = document.getElementById('wpCategory').value;
+  const resolution = document.getElementById('wpResolution').value;
+
+  if (!uploadedImageData) { toast('⚠️ Please select an image first', 'error'); return; }
+  if (!title) { toast('⚠️ Please enter a title', 'error'); return; }
+
+  const newWp = {
+    id: Date.now(), title, category, resolution,
+    src: uploadedImageData, likes: 0, downloads: 0, liked: false
+  };
+  wallpapers.unshift(newWp);
+  save('wh_wallpapers', wallpapers);
+
+  clearPreview();
+  document.getElementById('wpTitle').value = '';
+  renderGrid(); renderManageList(); updateStats();
+  toast(`✅ "${title}" uploaded successfully!`, 'success');
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+
+  // Admin check
+  if (u === ADMIN_USER.username && p === ADMIN_USER.password) {
+    currentUser = { username: 'admin', role: 'admin' };
+    save('wh_current', currentUser);
+    closeModal('login');
+    updateNavUser();
+    showPage('admin', null);
+    toast('👑 Welcome, Admin!', 'success');
+    return;
+  }
+
+  // Regular user
+  const user = users.find(x => (x.username === u || x.email === u) && x.password === p);
+  if (!user) { toast('❌ Invalid credentials', 'error'); return; }
+  currentUser = { username: user.username, role: 'user' };
+  save('wh_current', currentUser);
+  closeModal('login');
+  updateNavUser();
+  toast(`👋 Welcome back, ${user.username}!`, 'success');
+}
+
+function doSignup() {
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const pass = document.getElementById('signupPass').value;
+
+  if (!name || !email || !pass) { toast('⚠️ Please fill all fields', 'error'); return; }
+  if (pass.length < 6) { toast('⚠️ Password min 6 characters', 'error'); return; }
+  if (users.find(u => u.username === name || u.email === email)) { toast('❌ Username or email already taken', 'error'); return; }
+
+  users.push({ username: name, email, password: pass });
+  save('wh_users', users);
+
+  currentUser = { username: name, role: 'user' };
+  save('wh_current', currentUser);
+  closeModal('signup');
+  updateNavUser();
+  toast(`🎉 Account created! Welcome, ${name}!`, 'success');
+}
+
+function logout() {
+  currentUser = null;
+  save('wh_current', null);
+  document.getElementById('navActions').innerHTML = `
+    <button class="btn-login" onclick="openModal('login')">Login</button>
+    <button class="btn-signup" onclick="openModal('signup')">Sign Up</button>
+  `;
+  showPage('home', null);
+  document.querySelectorAll('.nav-tab')[0].click();
+  toast('👋 Logged out', 'info');
+}
+
+function updateNavUser() {
+  if (!currentUser) return;
+  const initials = currentUser.username.slice(0,2).toUpperCase();
+  const adminBtn = currentUser.role === 'admin' ? `<button class="nav-tab" onclick="showPage('admin',this)" style="margin-left:0.5rem;color:var(--accent2)"><i class="fas fa-cog"></i> Admin</button>` : '';
+  document.getElementById('navActions').innerHTML = `
+    ${adminBtn}
+    <div class="nav-user" onclick="logout()">
+      <div class="avatar">${initials}</div>
+      ${currentUser.username} <i class="fas fa-sign-out-alt" style="font-size:0.75rem;opacity:0.6"></i>
+    </div>
+  `;
+}
+
+// ============================================================
+// MODALS
+// ============================================================
+function openModal(type) { document.getElementById(type+'Modal').classList.add('active'); }
+function closeModal(type) { document.getElementById(type+'Modal').classList.remove('active'); }
+function switchModal(from, to) { closeModal(from); openModal(to); }
+
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('active'); });
+});
+
+// ============================================================
+// PREVIEW
+// ============================================================
+function openPreview(id) {
+  const w = wallpapers.find(x => x.id === id);
+  if (!w) return;
+  document.getElementById('previewFullImg').src = w.src;
+  document.getElementById('previewActions').innerHTML = `
+    <button class="btn-signup" onclick="downloadWallpaper(${id},event);closePreview()"><i class="fas fa-download"></i> Download</button>
+    <button class="btn-login" onclick="toggleLike(${id},event)"><i class="fas fa-heart" style="color:#EF4444"></i> ${w.liked?'Unlike':'Like'}</button>
+    <button class="btn-login" onclick="shareWallpaper(${id},event)"><i class="fas fa-share-alt"></i> Share</button>
+  `;
+  document.getElementById('previewModal').classList.add('active');
+}
+function closePreview() { document.getElementById('previewModal').classList.remove('active'); }
+
+// ============================================================
+// PAGE ROUTING
+// ============================================================
+function showPage(page, btn) {
+  document.getElementById('homePage').classList.add('hidden');
+  document.getElementById('adminPage').classList.remove('active');
+
+  if (page === 'admin') {
+    if (!currentUser || currentUser.role !== 'admin') {
+      openModal('login'); return;
+    }
+    document.getElementById('adminPage').classList.add('active');
+    renderManageList(); renderVisitors(); updateStats();
+  } else {
+    document.getElementById('homePage').classList.remove('hidden');
+    if (page === 'trending') { currentSort = 'popular'; document.querySelector('.sort-select').value = 'popular'; }
+    else if (page === 'new') { currentSort = 'newest'; document.querySelector('.sort-select').value = 'newest'; }
+    currentCategory = 'All';
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    document.querySelector('.filter-chip').classList.add('active');
+    renderGrid();
+  }
+
+  if (btn) {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function toast(msg, type = 'info') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast toast-${type}`;
+  t.innerHTML = `<span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+if (currentUser) updateNavUser();
+renderGrid();
+</script>
+</body>
+</html>
